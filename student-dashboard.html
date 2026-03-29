@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.dashboard-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.dashboard-header {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-picture {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--secondary-color);
+    object-fit: cover;
+}
+
+.user-info h2 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.user-info p {
+    color: #cccccc;
+}
+
+.logout-btn {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+    text-align: center;
+}
+
+.dashboard-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.subject-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.subject-btn, .action-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.subject-btn:hover, .action-btn:hover {
+    background: #ffed4e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .subject-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+.info-banner {
+    background: #1a1a1a;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.banner-content {
+    display: flex;
+    animation: scroll 30s linear infinite;
+}
+
+.banner-item {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-right: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="profile-section">
+                <img id="profilePicture" src="" alt="Profile Picture" class="profile-picture" style="display: none;">
+                <div id="defaultAvatar" class="profile-picture" style="background: var(--secondary-color); display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--primary-color);">👨‍🎓</div>
+                <div class="user-info">
+                    <h2 id="userName">Student Name</h2>
+                    <p id="userDetails">Class: JSS 1 | ID: STU001</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="dashboard-card">
+                <h3>📚 My Subjects</h3>
+                <div id="subjectButtons" class="subject-buttons">
+                    <!-- Subject buttons will be dynamically added -->
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>📋 Quick Actions</h3>
+                <div class="action-buttons">
+                    <a href="student-results.html" class="action-btn">📊 View Results</a>
+                    <a href="student-information.html" class="action-btn">ℹ️ School Information</a>
+                    <button onclick="window.location.href='student-answers.html'" class="action-btn">📝 ANS</button>
+                    <button onclick="window.location.href='student-exams.html'" class="action-btn">📝 EXAM</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-banner">
+            <div class="banner-content" id="infoBanner">
+                <!-- Information will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+function logout() {
+    localStorage.removeItem('loggedInUser');
+    window.location.href = 'index.html';
+}
+
+function loadStudentDashboard() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    const user = JSON.parse(loggedInUser);
+
+    // Display user info
+    document.getElementById('userName').textContent = user.fullName || 'Student';
+    document.getElementById('userDetails').textContent = `Class: ${user.className || 'N/A'} | ID: ${user.studentID || 'N/A'}`;
+
+    // Display profile picture
+    if (user.profilePicture) {
+        document.getElementById('profilePicture').src = user.profilePicture;
+        document.getElementById('profilePicture').style.display = 'block';
+        document.getElementById('defaultAvatar').style.display = 'none';
+    }
+
+    // Load subjects
+    const subjects = user.subjects || ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology'];
+    const subjectButtons = document.getElementById('subjectButtons');
+
+    subjectButtons.innerHTML = subjects.map(subject =>
+        `<a href="student-subject.html?subject=${encodeURIComponent(subject)}" class="subject-btn">${subject}</a>`
+    ).join('');
+
+    // Load information banner
+    loadInfoBanner();
+}
+
+function loadInfoBanner() {
+    const information = JSON.parse(localStorage.getItem('school_information') || '[]');
+    const banner = document.getElementById('infoBanner');
+
+    if (information.length === 0) {
+        banner.innerHTML = '<div class="banner-item">Welcome to New Glory Model College - Excellence in Education</div>';
+        return;
+    }
+
+    // Show recent information items
+    const recentInfo = information.slice(-5); // Last 5 items
+    banner.innerHTML = recentInfo.map(item => `<div class="banner-item">${item.title}</div>`).join('');
+}
+
+// Load dashboard when page loads
+document.addEventListener('DOMContentLoaded', loadStudentDashboard);
+    </script>
+</body>
+</html>

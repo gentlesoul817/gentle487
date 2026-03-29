@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Exam - New Glory Model College</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.timer-container {
+    background: var(--danger-color);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.timer-container.warning {
+    background: var(--warning-color);
+}
+
+.exam-info {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+    margin-bottom: 30px;
+}
+
+.exam-info h3 {
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.instructions {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.questions-container {
+    display: grid;
+    gap: 30px;
+}
+
+.question-card {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+}
+
+.question-number {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.question-text {
+    font-size: 18px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.objective-options {
+    display: grid;
+    gap: 15px;
+}
+
+.option {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.option:hover {
+    border-color: var(--secondary-color);
+    background: #333;
+}
+
+.option.selected {
+    border-color: var(--secondary-color);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.option input[type="radio"] {
+    display: none;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.option-circle {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.option.selected .option-circle {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.option.selected .option-circle::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--primary-color);
+    border-radius: 50%;
+}
+
+.theory-answer {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: #2a2a2a;
+    color: var(--dark-text);
+    font-size: 16px;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.theory-answer:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.submit-btn {
+    background: var(--success-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 20px 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 18px;
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    transition: all 0.3s;
+}
+
+.submit-btn:hover {
+    background: #ffed4e;
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.back-btn:hover {
+    background: #ffed4e;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .question-card {
+        padding: 20px;
+    }
+
+    .objective-options {
+        gap: 10px;
+    }
+
+    .option {
+        padding: 12px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Take Exam</h1>
+            <p>Complete your examination</p>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='student-dashboard.html'">⬅️ Back to Dashboard</button>
+
+        <div id="timerContainer" class="timer-container" style="display: none;">
+            Time Remaining: <span id="timer">00:00</span>
+        </div>
+
+        <div id="examContent">
+            <!-- Exam content will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+let currentExam = null;
+let answers = {};
+let timer = null;
+let timeRemaining = 0;
+
+function loadUserData() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return null;
+    }
+    return JSON.parse(loggedInUser);
+}
+
+function getExamIdFromURL() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('examId');
+}
+
+function loadExam() {
+    const examId = getExamIdFromURL();
+    if (!examId) {
+        document.getElementById('examContent').innerHTML = '<p>No exam specified.</p>';
+        return;
+    }
+
+    const user = loadUserData();
+    const exams = JSON.parse(localStorage.getItem('exams') || '[]');
+    const exam = exams.find(e => e.id === examId);
+
+    if (!exam) {
+        document.getElementById('examContent').innerHTML = '<p>Exam not found.</p>';
+        return;
+    }
+
+    // Check if student is authorized to take this exam
+    if (exam.allowedStudents && !exam.allowedStudents.includes(user.studentID)) {
+        document.getElementById('examContent').innerHTML = '<p style="color: #ef4444;">You are not authorized to take this exam.</p>';
+        return;
+    }
+
+    currentExam = exam;
+    renderExam();
+}
+
+function renderExam() {
+    const examContent = document.getElementById('examContent');
+
+    examContent.innerHTML = `
+        <div class="exam-info">
+            <h3>${currentExam.title}</h3>
+            <p><strong>Subject:</strong> ${currentExam.subject}</p>
+            <p><strong>Duration:</strong> ${currentExam.duration} minutes</p>
+            <p><strong>Questions:</strong> ${currentExam.questions.length}</p>
+            ${currentExam.instructions ? `<div class="instructions"><strong>Instructions:</strong><br>${currentExam.instructions}</div>` : ''}
+            <button class="submit-btn" onclick="startExam()" style="margin-top: 20px; width: auto;">Begin Exam</button>
+        </div>
+    `;
+}
+
+function startExam() {
+    // Initialize answers object
+    currentExam.questions.forEach((question, index) => {
+        answers[index] = question.type === 'objective' ? null : '';
+    });
+
+    // Start timer
+    timeRemaining = currentExam.duration * 60; // Convert to seconds
+    startTimer();
+
+    // Show timer
+    document.getElementById('timerContainer').style.display = 'block';
+
+    // Render questions
+    renderQuestions();
+}
+
+function startTimer() {
+    updateTimerDisplay();
+
+    timer = setInterval(() => {
+        timeRemaining--;
+
+        if (timeRemaining <= 0) {
+            clearInterval(timer);
+            submitExam();
+            return;
+        }
+
+        updateTimerDisplay();
+
+        // Add warning class when less than 5 minutes remain
+        if (timeRemaining <= 300) {
+            document.getElementById('timerContainer').classList.add('warning');
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timeRemaining / 60);
+    const seconds = timeRemaining % 60;
+    document.getElementById('timer').textContent =
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function renderQuestions() {
+    const examContent = document.getElementById('examContent');
+
+    examContent.innerHTML = `
+        <div class="questions-container">
+            ${currentExam.questions.map((question, index) => `
+                <div class="question-card">
+                    <div class="question-number">Question ${index + 1}</div>
+                    <div class="question-text">${question.question}</div>
+                    ${question.type === 'objective' ?
+                        renderObjectiveQuestion(question, index) :
+                        renderTheoryQuestion(question, index)
+                    }
+                </div>
+            `).join('')}
+        </div>
+        <button class="submit-btn" onclick="submitExam()">Submit Exam</button>
+    `;
+}
+
+function renderObjectiveQuestion(question, index) {
+    return `
+        <div class="objective-options">
+            ${question.options.map((option, optionIndex) => `
+                <div class="option ${answers[index] === optionIndex ? 'selected' : ''}" onclick="selectOption(${index}, ${optionIndex})">
+                    <label class="option-label">
+                        <div class="option-circle"></div>
+                        <span>${option}</span>
+                    </label>
+                </div>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderTheoryQuestion(question, index) {
+    return `
+        <textarea class="theory-answer" placeholder="Type your answer here..." oninput="updateTheoryAnswer(${index}, this.value)">${answers[index] || ''}</textarea>
+    `;
+}
+
+function selectOption(questionIndex, optionIndex) {
+    answers[questionIndex] = optionIndex;
+    renderQuestions(); // Re-render to update selection
+}
+
+function updateTheoryAnswer(questionIndex, value) {
+    answers[questionIndex] = value;
+}
+
+function submitExam() {
+    if (timer) {
+        clearInterval(timer);
+    }
+
+    const user = loadUserData();
+    const submission = {
+        id: Date.now().toString(),
+        examId: currentExam.id,
+        studentId: user.studentID,
+        studentName: user.fullName,
+        submittedAt: new Date().toISOString(),
+        answers: answers,
+        timeSpent: currentExam.duration * 60 - timeRemaining,
+        status: 'submitted'
+    };
+
+    // Save submission
+    const submissions = JSON.parse(localStorage.getItem('exam_submissions') || '[]');
+    submissions.push(submission);
+    localStorage.setItem('exam_submissions', JSON.stringify(submissions));
+
+    // Calculate and save score
+    calculateScore(submission);
+
+    alert('Exam submitted successfully!');
+    window.location.href = 'student-dashboard.html';
+}
+
+function calculateScore(submission) {
+    let totalScore = 0;
+    let maxScore = currentExam.questions.length;
+
+    currentExam.questions.forEach((question, index) => {
+        const answer = submission.answers[index];
+
+        if (question.type === 'objective') {
+            if (answer === question.correctAnswer) {
+                totalScore += 1;
+            }
+        } else {
+            // For theory questions, use simple AI-like scoring
+            const expectedAnswer = question.expectedAnswer.toLowerCase();
+            const studentAnswer = (answer || '').toLowerCase();
+
+            // Simple keyword matching (in a real app, this would use more sophisticated AI)
+            const expectedWords = expectedAnswer.split(' ').filter(word => word.length > 3);
+            const studentWords = studentAnswer.split(' ');
+
+            let matchedWords = 0;
+            expectedWords.forEach(word => {
+                if (studentWords.includes(word)) {
+                    matchedWords++;
+                }
+            });
+
+            const score = expectedWords.length > 0 ? (matchedWords / expectedWords.length) : 0;
+            totalScore += Math.min(score, 1); // Max 1 point per question
+        }
+    });
+
+    submission.score = totalScore;
+    submission.maxScore = maxScore;
+    submission.percentage = Math.round((totalScore / maxScore) * 100);
+
+    // Update submission in localStorage
+    const submissions = JSON.parse(localStorage.getItem('exam_submissions') || '[]');
+    const index = submissions.findIndex(s => s.id === submission.id);
+    if (index !== -1) {
+        submissions[index] = submission;
+        localStorage.setItem('exam_submissions', JSON.stringify(submissions));
+    }
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    const user = loadUserData();
+    if (!user) return;
+
+    loadExam();
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - New Glory Model College Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-box">
+            <h2>Create Account</h2>
+            <p>Select Your Role</p>
+
+            <div class="role-selection">
+                <div class="role-card" onclick="selectRole('student')">
+                    <div class="role-icon">👨‍🎓</div>
+                    <h3>Student</h3>
+                    <p>Access courses, assignments, and grades</p>
+                </div>
+
+                <div class="role-card" onclick="selectRole('teacher')">
+                    <div class="role-icon">👨‍🏫</div>
+                    <h3>Teacher</h3>
+                    <p>Manage classes and assignments</p>
+                </div>
+
+                <div class="role-card" onclick="selectRole('principal')">
+                    <div class="role-icon">👔</div>
+                    <h3>Principal</h3>
+                    <p>Administrative access and oversight</p>
+                </div>
+            </div>
+
+            <button class="btn btn-back" onclick="goToLogin()">Back to Login</button>
+        </div>
+    </div>
+
+    <!-- Registration Form (Hidden by default) -->
+    <div id="registrationForm" class="registration-form-container" style="display:none;">
+        <div class="registration-form-box">
+            <h2>Complete Registration</h2>
+            
+            <form id="regForm" class="registration-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <div id="roleSpecificFields"></div>
+
+                <button type="submit" class="btn btn-register">Register</button>
+                <button type="button" class="btn btn-cancel" onclick="backToRoleSelection()">Back</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

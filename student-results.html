@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.page-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.page-header {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-title h1 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.page-title p {
+    color: #cccccc;
+}
+
+.back-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background: #ffed4e;
+}
+
+.results-container {
+    display: grid;
+    gap: 20px;
+}
+
+.results-card {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+}
+
+.results-card h2 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.result-item {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.result-title {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.result-date {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.result-content {
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.grade-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.grade-a { background: #10b981; color: white; }
+.grade-b { background: #3b82f6; color: white; }
+.grade-c { background: #f59e0b; color: white; }
+.grade-d { background: #ef4444; color: white; }
+.grade-f { background: #7f1d1d; color: white; }
+
+.no-results {
+    text-align: center;
+    color: #cccccc;
+    font-style: italic;
+    padding: 40px;
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>📊 My Results</h1>
+                <p>View your examination results and grades</p>
+            </div>
+            <a href="student-dashboard.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+
+        <div class="results-container">
+            <div class="results-card">
+                <h2>Examination Results</h2>
+                <div id="resultsContent">
+                    <!-- Results will be loaded here -->
+                </div>
+            </div>
+
+            <div class="results-card">
+                <h2>Grade Summary</h2>
+                <div id="gradeSummary">
+                    <!-- Grade summary will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+function loadStudentResults() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    const user = JSON.parse(loggedInUser);
+
+    // Load results from localStorage
+    const results = JSON.parse(localStorage.getItem('student_results') || '[]');
+    const userResults = results.filter(result => result.studentId === user.studentID);
+
+    const resultsContainer = document.getElementById('resultsContent');
+
+    if (userResults.length === 0) {
+        resultsContainer.innerHTML = '<div class="no-results">No results posted yet.</div>';
+    } else {
+        resultsContainer.innerHTML = userResults.map(result => `
+            <div class="result-item">
+                <div class="result-header">
+                    <div class="result-title">${result.title}</div>
+                    <div class="result-date">Posted: ${result.date}</div>
+                </div>
+                <div class="result-content">${result.description}</div>
+                ${result.grade ? `<span class="grade-badge grade-${getGradeClass(result.grade)}">${result.grade}</span>` : ''}
+                ${result.attachment ? `<br><a href="${result.attachment}" style="color: var(--secondary-color); text-decoration: none; margin-top: 10px; display: inline-block;" target="_blank">📎 Download Result Sheet</a>` : ''}
+            </div>
+        `).join('');
+    }
+
+    // Load grade summary
+    loadGradeSummary(userResults);
+}
+
+function getGradeClass(grade) {
+    const firstChar = grade.charAt(0).toUpperCase();
+    switch(firstChar) {
+        case 'A': return 'a';
+        case 'B': return 'b';
+        case 'C': return 'c';
+        case 'D': return 'd';
+        case 'F': return 'f';
+        default: return 'c';
+    }
+}
+
+function loadGradeSummary(results) {
+    const summaryContainer = document.getElementById('gradeSummary');
+
+    if (results.length === 0) {
+        summaryContainer.innerHTML = '<div class="no-results">No grade information available.</div>';
+        return;
+    }
+
+    // Calculate grade distribution
+    const gradeCounts = {};
+    results.forEach(result => {
+        if (result.grade) {
+            const grade = result.grade.charAt(0).toUpperCase();
+            gradeCounts[grade] = (gradeCounts[grade] || 0) + 1;
+        }
+    });
+
+    const totalResults = results.length;
+    const gradedResults = Object.values(gradeCounts).reduce((sum, count) => sum + count, 0);
+
+    summaryContainer.innerHTML = `
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+            <div style="background: #2a2a2a; padding: 15px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 600; color: var(--secondary-color);">${totalResults}</div>
+                <div style="color: #cccccc; font-size: 14px;">Total Results</div>
+            </div>
+            <div style="background: #2a2a2a; padding: 15px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 24px; font-weight: 600; color: var(--secondary-color);">${gradedResults}</div>
+                <div style="color: #cccccc; font-size: 14px;">Graded</div>
+            </div>
+        </div>
+        <div style="background: #2a2a2a; padding: 20px; border-radius: 8px;">
+            <h3 style="color: var(--secondary-color); margin-bottom: 15px;">Grade Distribution</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px;">
+                ${Object.entries(gradeCounts).map(([grade, count]) => `
+                    <div style="text-align: center;">
+                        <div class="grade-badge grade-${grade.toLowerCase()}" style="margin-bottom: 5px;">${grade}</div>
+                        <div style="color: #cccccc; font-size: 14px;">${count} result${count !== 1 ? 's' : ''}</div>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `;
+}
+
+// Load results when page loads
+document.addEventListener('DOMContentLoaded', loadStudentResults);
+    </script>
+</body>
+</html>

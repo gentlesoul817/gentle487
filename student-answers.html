@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Assignment Answers - New Glory Model College</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.form-container {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--secondary-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--dark-text);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.form-group select,
+.form-group input[type="text"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: #2a2a2a;
+    color: var(--dark-text);
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-group select:focus,
+.form-group input[type="text"]:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.file-upload {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    background: #2a2a2a;
+    transition: border-color 0.3s;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.file-upload:hover {
+    border-color: var(--secondary-color);
+}
+
+.file-upload input[type="file"] {
+    display: none;
+}
+
+.file-upload label {
+    cursor: pointer;
+    color: var(--dark-text);
+}
+
+.file-upload .file-info {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #cccccc;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: #ffed4e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3);
+}
+
+.btn-secondary {
+    background: #666666;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #555555;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.submitted-answers {
+    margin-top: 40px;
+}
+
+.submitted-answers h3 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.answers-list {
+    display: grid;
+    gap: 15px;
+}
+
+.answer-item {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.answer-item h4 {
+    color: var(--dark-text);
+    margin-bottom: 8px;
+}
+
+.answer-item p {
+    color: #cccccc;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.answer-item .date {
+    color: #888;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Submit Assignment Answers</h1>
+            <p>Upload your assignment answers for any subject</p>
+        </div>
+
+        <div class="form-container">
+            <form id="answerForm">
+                <div class="form-group">
+                    <label for="subject">Select Subject *</label>
+                    <select id="subject" required>
+                        <option value="">Choose a subject</option>
+                        <!-- Subjects will be populated by JavaScript -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="assignmentTitle">Assignment Title *</label>
+                    <input type="text" id="assignmentTitle" placeholder="Enter assignment title or topic" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description (Optional)</label>
+                    <textarea id="description" placeholder="Add any additional notes or description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Answer Files *</label>
+                    <div class="file-upload" onclick="document.getElementById('answerFiles').click()">
+                        <div>
+                            📎 Click to upload files<br>
+                            <small>Supported formats: PDF, DOC, DOCX, JPG, PNG (Max 10MB each)</small>
+                        </div>
+                        <input type="file" id="answerFiles" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
+                    </div>
+                    <div id="fileList" class="file-info"></div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">📤 Submit Answer</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='student-dashboard.html'">← Back to Dashboard</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="submitted-answers">
+            <h3>📋 My Submitted Answers</h3>
+            <div id="answersList" class="answers-list">
+                <!-- Submitted answers will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+function loadUserData() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+    return JSON.parse(loggedInUser);
+}
+
+function populateSubjects() {
+    const user = loadUserData();
+    const subjectSelect = document.getElementById('subject');
+
+    if (user && user.subjects) {
+        user.subjects.forEach(subject => {
+            const option = document.createElement('option');
+            option.value = subject;
+            option.textContent = subject;
+            subjectSelect.appendChild(option);
+        });
+    }
+}
+
+function handleFileSelection(event) {
+    const files = event.target.files;
+    const fileList = document.getElementById('fileList');
+
+    if (files.length > 0) {
+        let fileInfo = '<strong>Selected files:</strong><br>';
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const fileSize = (file.size / 1024 / 1024).toFixed(2);
+            fileInfo += `• ${file.name} (${fileSize} MB)<br>`;
+        }
+        fileList.innerHTML = fileInfo;
+    } else {
+        fileList.innerHTML = '';
+    }
+}
+
+function submitAnswer(event) {
+    event.preventDefault();
+
+    const user = loadUserData();
+    const subject = document.getElementById('subject').value;
+    const assignmentTitle = document.getElementById('assignmentTitle').value;
+    const description = document.getElementById('description').value;
+    const files = document.getElementById('answerFiles').files;
+
+    if (!subject || !assignmentTitle || files.length === 0) {
+        alert('Please fill all required fields and select at least one file.');
+        return;
+    }
+
+    // Convert files to data URLs
+    const filePromises = Array.from(files).map(file => {
+        return new Promise((resolve, reject) => {
+            if (file.size > 10 * 1024 * 1024) { // 10MB limit
+                reject(`File ${file.name} is too large. Maximum size is 10MB.`);
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = () => resolve({
+                name: file.name,
+                type: file.type,
+                size: file.size,
+                data: reader.result
+            });
+            reader.onerror = () => reject(`Error reading file ${file.name}`);
+            reader.readAsDataURL(file);
+        });
+    });
+
+    Promise.all(filePromises).then(fileData => {
+        const answerData = {
+            id: Date.now(),
+            studentId: user.studentID,
+            studentName: user.fullName,
+            subject: subject,
+            assignmentTitle: assignmentTitle,
+            description: description,
+            files: fileData,
+            submittedDate: new Date().toLocaleString(),
+            status: 'submitted'
+        };
+
+        // Save to localStorage
+        let studentAnswers = JSON.parse(localStorage.getItem('studentAnswers') || '[]');
+        studentAnswers.push(answerData);
+        localStorage.setItem('studentAnswers', JSON.stringify(studentAnswers));
+
+        alert('Answer submitted successfully!');
+        document.getElementById('answerForm').reset();
+        document.getElementById('fileList').innerHTML = '';
+        loadSubmittedAnswers();
+
+    }).catch(error => {
+        alert('Error submitting answer: ' + error);
+    });
+}
+
+function loadSubmittedAnswers() {
+    const user = loadUserData();
+    const answersList = document.getElementById('answersList');
+    const studentAnswers = JSON.parse(localStorage.getItem('studentAnswers') || '[]');
+
+    const userAnswers = studentAnswers.filter(answer => answer.studentId === user.studentID);
+
+    if (userAnswers.length === 0) {
+        answersList.innerHTML = '<p style="text-align: center; color: #666;">No answers submitted yet.</p>';
+        return;
+    }
+
+    answersList.innerHTML = userAnswers.reverse().map(answer => `
+        <div class="answer-item">
+            <h4>${answer.assignmentTitle}</h4>
+            <p><strong>Subject:</strong> ${answer.subject}</p>
+            <p><strong>Files:</strong> ${answer.files.length} file(s)</p>
+            <p class="date">Submitted: ${answer.submittedDate}</p>
+        </div>
+    `).join('');
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    populateSubjects();
+    loadSubmittedAnswers();
+
+    // Add file selection handler
+    document.getElementById('answerFiles').addEventListener('change', handleFileSelection);
+
+    // Add form submit handler
+    document.getElementById('answerForm').addEventListener('submit', submitAnswer);
+});
+    </script>
+</body>
+</html>

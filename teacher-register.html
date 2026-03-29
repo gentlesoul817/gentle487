@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Registration - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.register-box {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 600px;
+    border: 2px solid var(--secondary-color);
+}
+
+.register-box h2 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 28px;
+}
+
+.register-box p {
+    color: #cccccc;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.role-icon {
+    font-size: 64px;
+    text-align: center;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: var(--dark-text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input, .form-group select {
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    background: #2a2a2a;
+    color: var(--dark-text);
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+}
+
+.btn {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.btn-register {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    width: 100%;
+}
+
+.btn-register:hover {
+    background: #ffed4e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+}
+
+.btn-cancel {
+    background: #666666;
+    color: white;
+    width: 100%;
+}
+
+.btn-cancel:hover {
+    background: #888888;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #cccccc;
+}
+
+/* Teacher specific styling */
+.teacher-highlight {
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 15px;
+    margin: 20px 0;
+    background: rgba(255, 215, 0, 0.05);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+    .register-box {
+        max-width: 100%;
+        padding: 30px 20px;
+    }
+
+    .register-box h2 {
+        font-size: 24px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-box">
+            <span class="role-icon">👨‍🏫</span>
+            <h2>Teacher Registration</h2>
+            <p>Join New Glory Model College as a Teacher</p>
+
+            <div class="teacher-highlight">
+                <strong>Teacher Benefits:</strong>
+                <ul style="margin-top: 10px; color: #cccccc;">
+                    <li>✓ Manage your classes</li>
+                    <li>✓ Create and grade assignments</li>
+                    <li>✓ Access student records</li>
+                    <li>✓ Professional development tools</li>
+                </ul>
+            </div>
+
+            <form id="teacherRegForm" class="registration-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employeeID">Employee ID *</label>
+                    <input type="text" id="employeeID" placeholder="Enter your employee ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject Specialization *</label>
+                    <select id="subject" required>
+                        <option value="">Select your subject</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                        <option value="English">English</option>
+                        <option value="History">History</option>
+                        <option value="Geography">Geography</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Physical Education">Physical Education</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="qualification">Qualification *</label>
+                    <select id="qualification" required>
+                        <option value="">Select your qualification</option>
+                        <option value="B.Sc">B.Sc</option>
+                        <option value="M.Sc">M.Sc</option>
+                        <option value="B.Ed">B.Ed</option>
+                        <option value="M.Ed">M.Ed</option>
+                        <option value="Ph.D">Ph.D</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="M.Tech">M.Tech</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Years of Experience *</label>
+                    <select id="experience" required>
+                        <option value="">Select experience</option>
+                        <option value="0-2">0-2 years</option>
+                        <option value="3-5">3-5 years</option>
+                        <option value="6-10">6-10 years</option>
+                        <option value="11-15">11-15 years</option>
+                        <option value="15+">15+ years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="profilePicture">Profile Picture (optional)</label>
+                    <input type="file" id="profilePicture" accept="image/*" onchange="previewImage(event)">
+                    <small style="color: #cccccc; margin-top: 5px;">Upload a profile picture (JPG, PNG, max 5MB)</small>
+                    <div id="imagePreview" style="margin-top: 10px; display: none;">
+                        <img id="previewImg" src="" alt="Profile Preview" style="max-width: 100px; max-height: 100px; border-radius: 50%; border: 2px solid var(--secondary-color);">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="subjects">Subjects You Teach *</label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Mathematics" class="subject-checkbox"> Mathematics
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="English" class="subject-checkbox"> English
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Physics" class="subject-checkbox"> Physics
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Chemistry" class="subject-checkbox"> Chemistry
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Biology" class="subject-checkbox"> Biology
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="History" class="subject-checkbox"> History
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Geography" class="subject-checkbox"> Geography
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Computer Science" class="subject-checkbox"> Computer Science
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Civic Education" class="subject-checkbox"> Civic Education
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="CRS" class="subject-checkbox"> CRS
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Economics" class="subject-checkbox"> Economics
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Marketing" class="subject-checkbox"> Marketing
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Accounting" class="subject-checkbox"> Accounting
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Finance" class="subject-checkbox"> Finance
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Social Studies" class="subject-checkbox"> Social Studies
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="CCA" class="subject-checkbox"> CCA
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; color: #e0e0e0;">
+                            <input type="checkbox" value="Agriculture" class="subject-checkbox"> Agriculture
+                        </label>
+                    </div>
+                    <small style="color: #cccccc; margin-top: 5px;">Select the subjects you teach</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="classTeach">Class You Teach *</label>
+                    <select id="classTeach" required>
+                        <option value="">Select the class you teach</option>
+                        <option value="JSS 1">JSS 1</option>
+                        <option value="JSS 2">JSS 2</option>
+                        <option value="JSS 3">JSS 3</option>
+                        <option value="SSS 1">SSS 1</option>
+                        <option value="SSS 2">SSS 2</option>
+                        <option value="SSS 3">SSS 3</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-register">Register as Teacher</button>
+                <button type="button" class="btn btn-cancel" onclick="goBack()">Back to Role Selection</button>
+            </form>
+
+            <p class="login-footer">New Glory Model College © 2024 | All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script>
+function goBack() {
+    window.location.href = 'index.html';
+}
+
+function previewImage(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            previewImg.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    } else {
+        preview.style.display = 'none';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const createdID = localStorage.getItem('createdID');
+    if (createdID) {
+        const idData = JSON.parse(createdID);
+        if (idData.role === 'teacher') {
+            document.getElementById('employeeID').value = idData.id;
+        }
+    }
+});
+
+document.getElementById('teacherRegForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById('fullName').value;
+    const email = document.getElementById('email').value;
+    const employeeID = document.getElementById('employeeID').value;
+    const subject = document.getElementById('subject').value;
+    const qualification = document.getElementById('qualification').value;
+    const experience = document.getElementById('experience').value;
+    const classTeach = document.getElementById('classTeach').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const profilePicture = document.getElementById('profilePicture').files[0];
+
+    // Get selected subjects
+    const subjectCheckboxes = document.querySelectorAll('.subject-checkbox:checked');
+    const subjects = Array.from(subjectCheckboxes).map(cb => cb.value);
+
+    if (subjects.length === 0) {
+        alert('Please select at least one subject you teach!');
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+    }
+
+    // Handle profile picture
+    let profilePictureUrl = null;
+    if (profilePicture) {
+        if (profilePicture.size > 5 * 1024 * 1024) { // 5MB limit
+            alert('Profile picture must be less than 5MB!');
+            return;
+        }
+        // Convert file to data URL for persistent storage
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            profilePictureUrl = e.target.result;
+            // Continue with registration after image is loaded
+            completeRegistration(profilePictureUrl);
+        };
+        reader.readAsDataURL(profilePicture);
+        return; // Exit here, registration will continue in the onload callback
+    }
+
+    // If no profile picture, continue with registration
+    completeRegistration(null);
+
+function completeRegistration(profilePictureUrl) {
+    // Create teacher data
+    const teacherData = {
+        id: Date.now(),
+        fullName,
+        email,
+        password,
+        role: 'teacher',
+        employeeID,
+        subject,
+        subjects,
+        qualification,
+        experience,
+        classTeach,
+        profilePicture: profilePictureUrl,
+        registeredDate: new Date().toLocaleDateString()
+    };
+
+    // Save to local storage
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    users.push(teacherData);
+    localStorage.setItem('users', JSON.stringify(users));
+
+    // Set as logged in
+    localStorage.setItem('loggedInUser', JSON.stringify(teacherData));
+
+    alert('Teacher registration successful! Redirecting to dashboard.');
+    window.location.href = 'teacher-dashboard.html';
+}
+});
+    </script>
+</body>
+</html>

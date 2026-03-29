@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal Dashboard - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.dashboard-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.dashboard-header {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-picture {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--secondary-color);
+    object-fit: cover;
+}
+
+.user-info h2 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.user-info p {
+    color: #cccccc;
+}
+
+.logout-btn {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+}
+
+.info-banner {
+    background: #1a1a1a;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.banner-content {
+    display: flex;
+    animation: scroll 30s linear infinite;
+}
+
+.banner-item {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-right: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.stat-label {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+}
+
+.dashboard-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.action-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 15px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.action-btn:hover {
+    background: #ffed4e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.recent-activity {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.activity-item .time {
+    color: #cccccc;
+    font-size: 12px;
+}
+
+.activity-item .user {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <div class="profile-section">
+                <img id="profilePicture" src="" alt="Profile Picture" class="profile-picture" style="display: none;">
+                <div id="defaultAvatar" class="profile-picture" style="background: var(--secondary-color); display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--primary-color);">👔</div>
+                <div class="user-info">
+                    <h2 id="userName">Principal Name</h2>
+                    <p id="userDetails">Principal | ID: PRI001</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="info-banner">
+            <div class="banner-content" id="infoBanner">
+                <!-- Information will be loaded here -->
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>👨‍🎓 Students</h3>
+                <div class="stat-number" id="studentCount">0</div>
+                <div class="stat-label">Total Enrolled</div>
+            </div>
+            <div class="stat-card">
+                <h3>👨‍🏫 Teachers</h3>
+                <div class="stat-number" id="teacherCount">0</div>
+                <div class="stat-label">Active Staff</div>
+            </div>
+            <div class="stat-card">
+                <h3>📚 Subjects</h3>
+                <div class="stat-number" id="subjectCount">0</div>
+                <div class="stat-label">Being Taught</div>
+            </div>
+            <div class="stat-card">
+                <h3>📋 Activities</h3>
+                <div class="stat-number" id="activityCount">0</div>
+                <div class="stat-label">Recent Actions</div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="dashboard-card">
+                <h3>📊 Management Actions</h3>
+                <a href="principal-results.html" class="action-btn">📊 View All Results</a>
+                <a href="principal-information.html" class="action-btn">ℹ️ Manage Information</a>
+                <a href="principal-users.html" class="action-btn">👥 Manage Users</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>📈 Recent Activity</h3>
+                <div class="recent-activity" id="recentActivity">
+                    <!-- Recent activities will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+function logout() {
+    localStorage.removeItem('loggedInUser');
+    window.location.href = 'index.html';
+}
+
+function loadPrincipalDashboard() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    const user = JSON.parse(loggedInUser);
+
+    // Display user info
+    document.getElementById('userName').textContent = user.fullName || 'Principal';
+    document.getElementById('userDetails').textContent = `Principal | ID: ${user.principalID || 'PRI001'}`;
+
+    // Display profile picture
+    if (user.profilePicture) {
+        document.getElementById('profilePicture').src = user.profilePicture;
+        document.getElementById('profilePicture').style.display = 'block';
+        document.getElementById('defaultAvatar').style.display = 'none';
+    }
+
+    // Load statistics
+    loadStatistics();
+
+    // Load information banner
+    loadInfoBanner();
+
+    // Load recent activity
+    loadRecentActivity();
+}
+
+function loadStatistics() {
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const students = users.filter(u => u.role === 'student');
+    const teachers = users.filter(u => u.role === 'teacher');
+
+    // Count unique subjects
+    const allSubjects = new Set();
+    students.forEach(student => {
+        if (student.subjects) {
+            student.subjects.forEach(subject => allSubjects.add(subject));
+        }
+    });
+    teachers.forEach(teacher => {
+        if (teacher.subjects) {
+            teacher.subjects.forEach(subject => allSubjects.add(subject));
+        }
+    });
+
+    document.getElementById('studentCount').textContent = students.length;
+    document.getElementById('teacherCount').textContent = teachers.length;
+    document.getElementById('subjectCount').textContent = allSubjects.size;
+    document.getElementById('activityCount').textContent = getActivityCount();
+}
+
+function getActivityCount() {
+    // Count various activities
+    let count = 0;
+    const subjects = ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology', 'History', 'Geography', 'Computer Science'];
+
+    subjects.forEach(subject => {
+        const materials = JSON.parse(localStorage.getItem(`materials_${subject}`) || '[]');
+        const assignments = JSON.parse(localStorage.getItem(`assignments_${subject}`) || '[]');
+        count += materials.length + assignments.length;
+    });
+
+    const results = JSON.parse(localStorage.getItem('student_results') || '[]');
+    const info = JSON.parse(localStorage.getItem('school_information') || '[]');
+
+    count += results.length + info.length;
+
+    return count;
+}
+
+function loadInfoBanner() {
+    const information = JSON.parse(localStorage.getItem('school_information') || '[]');
+    const banner = document.getElementById('infoBanner');
+
+    if (information.length === 0) {
+        banner.innerHTML = '<div class="banner-item">Welcome to New Glory Model College - Excellence in Education</div>';
+        return;
+    }
+
+    // Show recent information items
+    const recentInfo = information.slice(-5); // Last 5 items
+    banner.innerHTML = recentInfo.map(item => `<div class="banner-item">${item.title}</div>`).join('');
+}
+
+function loadRecentActivity() {
+    const activityContainer = document.getElementById('recentActivity');
+    const activities = [];
+
+    // Collect activities from various sources
+    const subjects = ['Mathematics', 'English', 'Physics', 'Chemistry', 'Biology', 'History', 'Geography', 'Computer Science'];
+
+    subjects.forEach(subject => {
+        const materials = JSON.parse(localStorage.getItem(`materials_${subject}`) || '[]');
+        const assignments = JSON.parse(localStorage.getItem(`assignments_${subject}`) || '[]');
+
+        materials.forEach(material => {
+            activities.push({
+                type: 'material',
+                subject: subject,
+                title: material.title,
+                teacher: material.teacher,
+                time: material.date
+            });
+        });
+
+        assignments.forEach(assignment => {
+            activities.push({
+                type: 'assignment',
+                subject: subject,
+                title: assignment.title,
+                teacher: assignment.teacher,
+                time: assignment.date
+            });
+        });
+    });
+
+    const results = JSON.parse(localStorage.getItem('student_results') || '[]');
+    results.forEach(result => {
+        activities.push({
+            type: 'result',
+            title: `Result uploaded for ${result.studentId}`,
+            teacher: result.teacher,
+            time: result.date
+        });
+    });
+
+    // Sort by date (most recent first) and take last 10
+    activities.sort((a, b) => new Date(b.time) - new Date(a.time));
+    const recentActivities = activities.slice(0, 10);
+
+    if (recentActivities.length === 0) {
+        activityContainer.innerHTML = '<div class="activity-item">No recent activities</div>';
+        return;
+    }
+
+    activityContainer.innerHTML = recentActivities.map(activity => `
+        <div class="activity-item">
+            <div class="time">${activity.time}</div>
+            <div class="user">${activity.teacher}</div>
+            <div>${getActivityDescription(activity)}</div>
+        </div>
+    `).join('');
+}
+
+function getActivityDescription(activity) {
+    switch(activity.type) {
+        case 'material':
+            return `📚 Uploaded material: "${activity.title}" for ${activity.subject}`;
+        case 'assignment':
+            return `📋 Posted assignment: "${activity.title}" for ${activity.subject}`;
+        case 'result':
+            return `📊 ${activity.title}`;
+        default:
+            return activity.title;
+    }
+}
+
+// Load dashboard when page loads
+document.addEventListener('DOMContentLoaded', loadPrincipalDashboard);
+    </script>
+</body>
+</html>

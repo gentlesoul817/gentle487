@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Exams - New Glory Model College</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    background: var(--primary-color);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.back-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.back-btn:hover {
+    background: #ffed4e;
+}
+
+.exams-container {
+    display: grid;
+    gap: 20px;
+}
+
+.exam-card {
+    background: #1a1a1a;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    padding: 25px;
+    transition: all 0.3s;
+}
+
+.exam-card:hover {
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.exam-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.exam-subject {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.exam-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 12px;
+    color: #cccccc;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.detail-value {
+    font-size: 16px;
+    color: var(--dark-text);
+    font-weight: 500;
+}
+
+.exam-description {
+    color: #cccccc;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.take-exam-btn {
+    background: var(--success-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.take-exam-btn:hover {
+    background: #ffed4e;
+    transform: translateY(-1px);
+}
+
+.take-exam-btn:disabled {
+    background: #666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.completed-badge {
+    background: var(--success-color);
+    color: var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.no-exams {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+    font-style: italic;
+}
+
+.no-exams h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .exam-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .exam-details {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .exam-card {
+        padding: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Available Exams</h1>
+            <p>Take your scheduled examinations</p>
+        </div>
+
+        <button class="back-btn" onclick="window.location.href='student-dashboard.html'">⬅️ Back to Dashboard</button>
+
+        <div id="examsContainer" class="exams-container">
+            <!-- Exams will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+function loadUserData() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return null;
+    }
+    return JSON.parse(loggedInUser);
+}
+
+function loadAvailableExams() {
+    const user = loadUserData();
+    const exams = JSON.parse(localStorage.getItem('exams') || '[]');
+    const submissions = JSON.parse(localStorage.getItem('exam_submissions') || '[]');
+
+    // Filter exams for student's subjects, active status, AND if student is in the allowed list
+    const availableExams = exams.filter(exam =>
+        user.subjects.includes(exam.subject) && 
+        exam.status === 'active' &&
+        (!exam.allowedStudents || exam.allowedStudents.includes(user.studentID))
+    );
+
+    const container = document.getElementById('examsContainer');
+
+    if (availableExams.length === 0) {
+        container.innerHTML = `
+            <div class="no-exams">
+                <h3>No Exams Available</h3>
+                <p>There are currently no exams scheduled for your subjects.</p>
+                <p>Please check back later or contact your teacher.</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = availableExams.map(exam => {
+        // Check if student has already submitted this exam
+        const hasSubmitted = submissions.some(submission =>
+            submission.examId === exam.id && submission.studentId === user.studentID
+        );
+
+        const submittedSubmission = hasSubmitted ?
+            submissions.find(submission =>
+                submission.examId === exam.id && submission.studentId === user.studentID
+            ) : null;
+
+        return `
+            <div class="exam-card">
+                <div class="exam-header">
+                    <div>
+                        <div class="exam-title">${exam.title}</div>
+                        <div class="exam-subject">${exam.subject}</div>
+                    </div>
+                </div>
+
+                <div class="exam-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Duration</div>
+                        <div class="detail-value">${exam.duration} minutes</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Questions</div>
+                        <div class="detail-value">${exam.questions.length}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Created</div>
+                        <div class="detail-value">${new Date(exam.createdAt).toLocaleDateString()}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">By</div>
+                        <div class="detail-value">${exam.createdBy}</div>
+                    </div>
+                </div>
+
+                ${exam.instructions ? `<div class="exam-description"><strong>Instructions:</strong><br>${exam.instructions}</div>` : ''}
+
+                ${hasSubmitted ? `
+                    <div class="completed-badge">
+                        ✅ Completed - Score: ${submittedSubmission.score}/${submittedSubmission.maxScore} (${submittedSubmission.percentage}%)
+                    </div>
+                ` : `
+                    <button class="take-exam-btn" onclick="takeExam('${exam.id}')">
+                        Begin Exam
+                    </button>
+                `}
+            </div>
+        `;
+    }).join('');
+}
+
+function takeExam(examId) {
+    if (confirm('Are you ready to begin the exam? The timer will start immediately and you cannot pause it.')) {
+        window.location.href = `student-exam.html?examId=${examId}`;
+    }
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    const user = loadUserData();
+    if (!user) return;
+
+    loadAvailableExams();
+});
+    </script>
+</body>
+</html>

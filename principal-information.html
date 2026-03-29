@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Information - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.page-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.page-header {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-title h1 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.page-title p {
+    color: #cccccc;
+}
+
+.back-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background: #ffed4e;
+}
+
+.content-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.content-card {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+}
+
+.content-card h2 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--dark-text);
+    font-weight: 600;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: #2a2a2a;
+    color: var(--dark-text);
+    font-size: 16px;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.post-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.post-btn:hover {
+    background: #ffed4e;
+    transform: translateY(-2px);
+}
+
+.info-item {
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.info-title {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.info-date {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.info-content {
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+
+.info-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.edit-btn, .delete-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.edit-btn {
+    background: var(--warning-color);
+    color: white;
+}
+
+.delete-btn {
+    background: var(--danger-color);
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #d97706;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+.banner-preview {
+    background: #1a1a1a;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.banner-preview h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.banner-content {
+    display: flex;
+    animation: scroll 20s linear infinite;
+}
+
+.banner-item {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    margin-right: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .content-container {
+        grid-template-columns: 1fr;
+    }
+
+    .info-actions {
+        flex-direction: column;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>ℹ️ Manage School Information</h1>
+                <p>Post announcements and manage school communications</p>
+            </div>
+            <a href="principal-dashboard.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+
+        <div class="content-container">
+            <div class="content-card">
+                <h2>📢 Post New Information</h2>
+                <form id="infoForm">
+                    <div class="form-group">
+                        <label for="infoTitle">Title *</label>
+                        <input type="text" id="infoTitle" placeholder="Enter announcement title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="infoCategory">Category</label>
+                        <select id="infoCategory">
+                            <option value="announcement">Announcement</option>
+                            <option value="notice">Important Notice</option>
+                            <option value="event">Event</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="infoPriority">Priority</label>
+                        <select id="infoPriority">
+                            <option value="normal">Normal</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="infoContent">Content *</label>
+                        <textarea id="infoContent" placeholder="Enter your message..." required></textarea>
+                    </div>
+
+                    <div class="form-group" id="eventDateGroup" style="display: none;">
+                        <label for="eventDate">Event Date</label>
+                        <input type="date" id="eventDate">
+                    </div>
+
+                    <button type="submit" class="post-btn">📢 Post Information</button>
+                </form>
+            </div>
+
+            <div class="content-card">
+                <h2>📋 Posted Information</h2>
+                <div id="infoList">
+                    <!-- Information items will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="banner-preview">
+            <h3>📺 Information Banner Preview</h3>
+            <div class="banner-content" id="bannerPreview">
+                <!-- Banner preview will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+// Handle category change to show/hide event date
+document.getElementById('infoCategory').addEventListener('change', function() {
+    const eventDateGroup = document.getElementById('eventDateGroup');
+    eventDateGroup.style.display = this.value === 'event' ? 'block' : 'none';
+});
+
+function loadInformation() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    const information = JSON.parse(localStorage.getItem('school_information') || '[]');
+    displayInformation(information);
+    updateBannerPreview(information);
+}
+
+function displayInformation(information) {
+    const container = document.getElementById('infoList');
+
+    if (information.length === 0) {
+        container.innerHTML = '<div style="text-align: center; color: #cccccc; padding: 20px;">No information posted yet.</div>';
+        return;
+    }
+
+    container.innerHTML = information.map((item, index) => `
+        <div class="info-item">
+            <div class="info-header">
+                <div class="info-title">${item.title}</div>
+                <div class="info-date">${item.date}</div>
+            </div>
+            <div class="info-content">${item.description}</div>
+            <div class="info-actions">
+                <button class="edit-btn" onclick="editInformation(${index})">Edit</button>
+                <button class="delete-btn" onclick="deleteInformation(${index})">Delete</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function updateBannerPreview(information) {
+    const banner = document.getElementById('bannerPreview');
+
+    if (information.length === 0) {
+        banner.innerHTML = '<div class="banner-item">Welcome to New Glory Model College</div>';
+        return;
+    }
+
+    // Show recent 5 items in banner
+    const recentInfo = information.slice(-5);
+    banner.innerHTML = recentInfo.map(item => `<div class="banner-item">${item.title}</div>`).join('');
+}
+
+function postInformation(e) {
+    e.preventDefault();
+
+    const title = document.getElementById('infoTitle').value;
+    const category = document.getElementById('infoCategory').value;
+    const priority = document.getElementById('infoPriority').value;
+    const description = document.getElementById('infoContent').value;
+    const eventDate = document.getElementById('eventDate').value;
+
+    const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+
+    const infoItem = {
+        id: Date.now(),
+        title,
+        category,
+        priority,
+        description,
+        date: new Date().toLocaleDateString(),
+        postedBy: loggedInUser.fullName,
+        eventDate: eventDate || null
+    };
+
+    const information = JSON.parse(localStorage.getItem('school_information') || '[]');
+    information.push(infoItem);
+    localStorage.setItem('school_information', JSON.stringify(information));
+
+    // Reset form
+    document.getElementById('infoForm').reset();
+    document.getElementById('eventDateGroup').style.display = 'none';
+
+    // Reload information
+    loadInformation();
+
+    alert('Information posted successfully!');
+}
+
+function editInformation(index) {
+    const information = JSON.parse(localStorage.getItem('school_information') || '[]');
+    const item = information[index];
+
+    document.getElementById('infoTitle').value = item.title;
+    document.getElementById('infoCategory').value = item.category;
+    document.getElementById('infoPriority').value = item.priority;
+    document.getElementById('infoContent').value = item.description;
+
+    if (item.category === 'event') {
+        document.getElementById('eventDateGroup').style.display = 'block';
+        document.getElementById('eventDate').value = item.eventDate;
+    }
+
+    // Remove the item (will be re-added when form is submitted)
+    information.splice(index, 1);
+    localStorage.setItem('school_information', JSON.stringify(information));
+    loadInformation();
+}
+
+function deleteInformation(index) {
+    if (confirm('Are you sure you want to delete this information?')) {
+        const information = JSON.parse(localStorage.getItem('school_information') || '[]');
+        information.splice(index, 1);
+        localStorage.setItem('school_information', JSON.stringify(information));
+        loadInformation();
+        alert('Information deleted successfully!');
+    }
+}
+
+// Load information when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    loadInformation();
+    document.getElementById('infoForm').addEventListener('submit', postInformation);
+});
+    </script>
+</body>
+</html>

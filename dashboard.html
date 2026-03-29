@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - New Glory Model College Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>🎓 New Glory Model College</h1>
+            </div>
+            <div class="header-right">
+                <span id="userName"></span>
+                <span id="userRole"></span>
+                <button class="btn btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <!-- Sidebar -->
+        <div class="dashboard-wrapper">
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <h3>Menu</h3>
+                    <ul id="navItems">
+                        <!-- Will be populated by JavaScript based on role -->
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Student Dashboard -->
+                <section id="studentDashboard" class="dashboard-section" style="display:none;">
+                    <h2>Welcome, Student</h2>
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <h3>📚 My Courses</h3>
+                            <p>View and manage your enrolled courses</p>
+                            <ul id="coursesList"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>📋 Assignments</h3>
+                            <p>Active assignments and due dates</p>
+                            <ul id="assignmentsList"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>📊 My Grades</h3>
+                            <p>View your academic performance</p>
+                            <ul id="gradesList"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>📅 Timetable</h3>
+                            <p>Your class schedule</p>
+                            <ul id="timetableList"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Teacher Dashboard -->
+                <section id="teacherDashboard" class="dashboard-section" style="display:none;">
+                    <h2>Welcome, Teacher</h2>
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <h3>👥 My Classes</h3>
+                            <p>Manage your assigned classes</p>
+                            <ul id="teacherClassesList"></ul>
+                        </div>
+                        <div class="card">
+                            <h3>📝 Post Assignment</h3>
+                            <button class="btn" onclick="showAssignmentForm()">Create Assignment</button>
+                        </div>
+                        <div class="card">
+                            <h3>⭐ Grade Students</h3>
+                            <button class="btn" onclick="showGradeForm()">Enter Grades</button>
+                        </div>
+                        <div class="card">
+                            <h3>📊 Class Statistics</h3>
+                            <p>View class performance metrics</p>
+                            <ul id="statsMarks"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Principal Dashboard -->
+                <section id="principalDashboard" class="dashboard-section" style="display:none;">
+                    <h2>Welcome, Principal</h2>
+                    <div class="admin-grid">
+                        <div class="admin-card">
+                            <h3>👥 Manage Users</h3>
+                            <p>Total Users: <span id="totalUsers">0</span></p>
+                            <button class="btn" onclick="showUserManagement()">View All Users</button>
+                        </div>
+                        <div class="admin-card">
+                            <h3>📚 Manage Classes</h3>
+                            <p>Total Classes: <span id="totalClasses">0</span></p>
+                            <button class="btn" onclick="showClassManagement()">View All Classes</button>
+                        </div>
+                        <div class="admin-card">
+                            <h3>📊 System Statistics</h3>
+                            <div class="stats-box">
+                                <p>Students: <span id="statsStudents">0</span></p>
+                                <p>Teachers: <span id="statsTeachers">0</span></p>
+                            </div>
+                        </div>
+                        <div class="admin-card">
+                            <h3>📋 Reports</h3>
+                            <button class="btn" onclick="generateReport()">Generate Report</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

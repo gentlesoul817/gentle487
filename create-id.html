@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create ID - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.box {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 400px;
+    border: 2px solid var(--secondary-color);
+}
+
+.box h2 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 28px;
+}
+
+.box p {
+    color: #cccccc;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: var(--dark-text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input, .form-group select {
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    background: #2a2a2a;
+    color: var(--dark-text);
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.btn-create {
+    background: var(--success-color);
+    color: white;
+    width: 100%;
+}
+
+.btn-create:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.btn-back {
+    background: var(--secondary-color);
+    color: white;
+    width: 100%;
+}
+
+.btn-back:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h2>🎓 Create Your ID</h2>
+            <p>Create an ID number for your account</p>
+
+            <form id="createIdForm" class="form">
+                <div class="form-group">
+                    <label for="role">Select Your Role</label>
+                    <select id="role" required>
+                        <option value="">Select Role</option>
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher</option>
+                        <option value="principal">Principal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="userID" id="idLabel">ID Number</label>
+                    <input type="text" id="userID" placeholder="Enter your ID number" required>
+                </div>
+
+                <button type="submit" class="btn btn-create">Create ID</button>
+                <button type="button" class="btn btn-back" onclick="goBack()">Back to Login</button>
+            </form>
+
+            <p class="footer">New Glory Model College © 2024 | All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script>
+function goBack() {
+    window.location.href = 'index.html';
+}
+
+document.getElementById('role').addEventListener('change', function() {
+    const role = this.value;
+    const idLabel = document.getElementById('idLabel');
+    const userID = document.getElementById('userID');
+
+    if (role === 'student') {
+        idLabel.textContent = 'Student ID';
+        userID.placeholder = 'jss3/001';
+    } else if (role === 'teacher') {
+        idLabel.textContent = 'Teacher ID';
+        userID.placeholder = 'tjss2/4';
+    } else if (role === 'principal') {
+        idLabel.textContent = 'Principal ID';
+        userID.placeholder = 'p/3';
+    } else {
+        idLabel.textContent = 'ID Number';
+        userID.placeholder = 'Enter your ID number';
+    }
+});
+
+document.getElementById('createIdForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const role = document.getElementById('role').value;
+    const userID = document.getElementById('userID').value.trim();
+
+    if (!role) {
+        alert('Please select your role');
+        return;
+    }
+
+    if (!userID) {
+        alert('Please enter your ID number');
+        return;
+    }
+
+    let valid = false;
+    let msg = '';
+
+    if (role === 'student') {
+        // Class + any number, e.g., jss3/001 or sss3/001
+        valid = /^([jJ][sS]{2}|[sS]{3})\d+\/\d+$/.test(userID);
+        msg = 'Student IDs should use format jss<grade>/<number> or sss<grade>/<number> e.g., jss3/001 or sss3/001';
+    } else if (role === 'teacher') {
+        // Teacher class + even number, e.g., tjss2/4 or tsss2/4
+        const teacherMatch = /^([tT][jJ][sS]{2}|[tT][sS]{3})\d+\/(\d+)$/.exec(userID);
+        if (teacherMatch) {
+            const num = Number(teacherMatch[2]);
+            valid = !Number.isNaN(num) && num % 2 === 0;
+        } else {
+            valid = false;
+        }
+        msg = 'Teacher IDs should use format tjss<grade>/<even-number> or tsss<grade>/<even-number> e.g., tjss2/4 or tsss2/4';
+    } else if (role === 'principal') {
+        // Principal should be p/<odd-number>
+        const principalMatch = /^[pP]\/(\d+)$/.exec(userID);
+        if (principalMatch) {
+            const num = Number(principalMatch[1]);
+            valid = !Number.isNaN(num) && num % 2 === 1;
+        } else {
+            valid = false;
+        }
+        msg = 'Principal IDs should use format p/<odd-number> e.g., p/3';
+    }
+
+    if (!valid) {
+        alert('Invalid ID format for your role. ' + msg);
+        return;
+    }
+
+    const createdID = { role, id: userID };
+    localStorage.setItem('createdID', JSON.stringify(createdID));
+
+    alert('ID created successfully! You can now use this ID in the registration page.');
+    window.location.href = 'index.html';
+});
+    </script>
+</body>
+</html>

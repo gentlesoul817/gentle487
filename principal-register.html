@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal Registration - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.register-box {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 600px;
+    border: 2px solid var(--secondary-color);
+}
+
+.register-box h2 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 28px;
+}
+
+.register-box p {
+    color: #cccccc;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.role-icon {
+    font-size: 64px;
+    text-align: center;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: var(--dark-text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input, .form-group select {
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    background: #2a2a2a;
+    color: var(--dark-text);
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+}
+
+.btn {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.btn-register {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    width: 100%;
+}
+
+.btn-register:hover {
+    background: #ffed4e;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+}
+
+.btn-cancel {
+    background: #666666;
+    color: white;
+    width: 100%;
+}
+
+.btn-cancel:hover {
+    background: #888888;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #cccccc;
+}
+
+/* Principal specific styling */
+.principal-highlight {
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 15px;
+    margin: 20px 0;
+    background: rgba(255, 215, 0, 0.05);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+@media (max-width: 768px) {
+    .register-box {
+        max-width: 100%;
+        padding: 30px 20px;
+    }
+
+    .register-box h2 {
+        font-size: 24px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-box">
+            <span class="role-icon">👔</span>
+            <h2>Principal Registration</h2>
+            <p>Join New Glory Model College as a Principal</p>
+
+            <div class="principal-highlight">
+                <strong>Principal Benefits:</strong>
+                <ul style="margin-top: 10px; color: #cccccc;">
+                    <li>✓ Full administrative access</li>
+                    <li>✓ Manage all users and classes</li>
+                    <li>✓ Generate reports and analytics</li>
+                    <li>✓ School-wide oversight</li>
+                </ul>
+            </div>
+
+            <form id="principalRegForm" class="registration-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="principalID">Principal ID *</label>
+                    <input type="text" id="principalID" placeholder="Enter your principal ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="schoolSection">School Section *</label>
+                    <select id="schoolSection" required>
+                        <option value="">Select school section</option>
+                        <option value="Senior Secondary">Senior Secondary</option>
+                        <option value="Junior Secondary">Junior Secondary</option>
+                        <option value="Primary">Primary</option>
+                        <option value="Whole School">Whole School</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="yearsExperience">Years of Experience *</label>
+                    <select id="yearsExperience" required>
+                        <option value="">Select experience</option>
+                        <option value="5-10">5-10 years</option>
+                        <option value="11-15">11-15 years</option>
+                        <option value="16-20">16-20 years</option>
+                        <option value="20+">20+ years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="previousInstitution">Previous Institution</label>
+                    <input type="text" id="previousInstitution" placeholder="Previous school/institution (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Administrative Specialization</label>
+                    <select id="specialization">
+                        <option value="">Select specialization (optional)</option>
+                        <option value="Academic Administration">Academic Administration</option>
+                        <option value="Student Affairs">Student Affairs</option>
+                        <option value="Finance & Operations">Finance & Operations</option>
+                        <option value="Curriculum Development">Curriculum Development</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="profilePicture">Profile Picture (optional)</label>
+                    <input type="file" id="profilePicture" accept="image/*" onchange="previewImage(event)">
+                    <small style="color: #cccccc; margin-top: 5px;">Upload a profile picture (JPG, PNG, max 5MB)</small>
+                    <div id="imagePreview" style="margin-top: 10px; display: none;">
+                        <img id="previewImg" src="" alt="Profile Preview" style="max-width: 100px; max-height: 100px; border-radius: 50%; border: 2px solid var(--secondary-color);">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-register">Register as Principal</button>
+                <button type="button" class="btn btn-cancel" onclick="goBack()">Back to Role Selection</button>
+            </form>
+
+            <p class="login-footer">New Glory Model College © 2024 | All Rights Reserved</p>
+        </div>
+    </div>
+
+    <script>
+function goBack() {
+    window.location.href = 'index.html';
+}
+
+function previewImage(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            previewImg.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    } else {
+        preview.style.display = 'none';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const createdID = localStorage.getItem('createdID');
+    if (createdID) {
+        const idData = JSON.parse(createdID);
+        if (idData.role === 'principal') {
+            document.getElementById('principalID').value = idData.id;
+        }
+    }
+});
+
+document.getElementById('principalRegForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const fullName = document.getElementById('fullName').value;
+    const email = document.getElementById('email').value;
+    const principalID = document.getElementById('principalID').value;
+    const schoolSection = document.getElementById('schoolSection').value;
+    const yearsExperience = document.getElementById('yearsExperience').value;
+    const previousInstitution = document.getElementById('previousInstitution').value;
+    const specialization = document.getElementById('specialization').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const profilePicture = document.getElementById('profilePicture').files[0];
+
+    if (password !== confirmPassword) {
+        alert('Passwords do not match!');
+        return;
+    }
+
+    // Handle profile picture
+    let profilePictureUrl = null;
+    if (profilePicture) {
+        if (profilePicture.size > 5 * 1024 * 1024) { // 5MB limit
+            alert('Profile picture must be less than 5MB!');
+            return;
+        }
+        // Convert file to data URL for persistent storage
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            profilePictureUrl = e.target.result;
+            // Continue with registration after image is loaded
+            completeRegistration(profilePictureUrl);
+        };
+        reader.readAsDataURL(profilePicture);
+        return; // Exit here, registration will continue in the onload callback
+    }
+
+    // If no profile picture, continue with registration
+    completeRegistration(null);
+
+function completeRegistration(profilePictureUrl) {
+    // Create principal data
+    const principalData = {
+        id: Date.now(),
+        fullName,
+        email,
+        password,
+        role: 'principal',
+        principalID,
+        schoolSection,
+        yearsExperience,
+        previousInstitution: previousInstitution || 'Not specified',
+        specialization: specialization || 'General Administration',
+        profilePicture: profilePictureUrl,
+        registeredDate: new Date().toLocaleDateString()
+    };
+
+    // Save to local storage
+    let users = JSON.parse(localStorage.getItem('users') || '[]');
+    users.push(principalData);
+    localStorage.setItem('users', JSON.stringify(users));
+
+    // Set as logged in
+    localStorage.setItem('loggedInUser', JSON.stringify(principalData));
+
+    alert('Principal registration successful! Redirecting to dashboard.');
+    window.location.href = 'principal-dashboard.html';
+}
+});
+    </script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Information - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.page-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.page-header {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-title h1 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.page-title p {
+    color: #cccccc;
+}
+
+.back-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background: #ffed4e;
+}
+
+.info-container {
+    display: grid;
+    gap: 20px;
+}
+
+.info-card {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+}
+
+.info-card h2 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.info-item {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.info-title {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.info-date {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.info-content {
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.attachment-link {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.attachment-link:hover {
+    text-decoration: underline;
+}
+
+.priority-high {
+    border-left-color: var(--danger-color);
+}
+
+.priority-high .info-title {
+    color: var(--danger-color);
+}
+
+.priority-medium {
+    border-left-color: var(--warning-color);
+}
+
+.priority-medium .info-title {
+    color: var(--warning-color);
+}
+
+.no-info {
+    text-align: center;
+    color: #cccccc;
+    font-style: italic;
+    padding: 40px;
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .info-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1>ℹ️ School Information</h1>
+                <p>Important announcements and school updates</p>
+            </div>
+            <a href="student-dashboard.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+
+        <div class="info-container">
+            <div class="info-card">
+                <h2>📢 Announcements</h2>
+                <div id="announcementsContent">
+                    <!-- Announcements will be loaded here -->
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>📋 Important Notices</h2>
+                <div id="noticesContent">
+                    <!-- Notices will be loaded here -->
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h2>📅 Events & Activities</h2>
+                <div id="eventsContent">
+                    <!-- Events will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+function loadSchoolInformation() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    // Load information from localStorage
+    const information = JSON.parse(localStorage.getItem('school_information') || '[]');
+
+    // Categorize information
+    const announcements = information.filter(item => item.category === 'announcement' || !item.category);
+    const notices = information.filter(item => item.category === 'notice');
+    const events = information.filter(item => item.category === 'event');
+
+    loadAnnouncements(announcements);
+    loadNotices(notices);
+    loadEvents(events);
+}
+
+function loadAnnouncements(announcements) {
+    const container = document.getElementById('announcementsContent');
+
+    if (announcements.length === 0) {
+        container.innerHTML = '<div class="no-info">No announcements posted yet.</div>';
+        return;
+    }
+
+    container.innerHTML = announcements.map(item => `
+        <div class="info-item ${getPriorityClass(item.priority)}">
+            <div class="info-header">
+                <div class="info-title">${item.title}</div>
+                <div class="info-date">Posted: ${item.date}</div>
+            </div>
+            <div class="info-content">${item.description}</div>
+            ${item.attachment ? `<br><a href="${item.attachment}" class="attachment-link" target="_blank">📎 Download Attachment</a>` : ''}
+        </div>
+    `).join('');
+}
+
+function loadNotices(notices) {
+    const container = document.getElementById('noticesContent');
+
+    if (notices.length === 0) {
+        container.innerHTML = '<div class="no-info">No important notices posted yet.</div>';
+        return;
+    }
+
+    container.innerHTML = notices.map(item => `
+        <div class="info-item priority-high">
+            <div class="info-header">
+                <div class="info-title">${item.title}</div>
+                <div class="info-date">Posted: ${item.date}</div>
+            </div>
+            <div class="info-content">${item.description}</div>
+            ${item.attachment ? `<br><a href="${item.attachment}" class="attachment-link" target="_blank">📎 Download Attachment</a>` : ''}
+        </div>
+    `).join('');
+}
+
+function loadEvents(events) {
+    const container = document.getElementById('eventsContent');
+
+    if (events.length === 0) {
+        container.innerHTML = '<div class="no-info">No events scheduled yet.</div>';
+        return;
+    }
+
+    container.innerHTML = events.map(item => `
+        <div class="info-item priority-medium">
+            <div class="info-header">
+                <div class="info-title">${item.title}</div>
+                <div class="info-date">Event Date: ${item.eventDate || item.date}</div>
+            </div>
+            <div class="info-content">${item.description}</div>
+            ${item.attachment ? `<br><a href="${item.attachment}" class="attachment-link" target="_blank">📎 Download Event Details</a>` : ''}
+        </div>
+    `).join('');
+}
+
+function getPriorityClass(priority) {
+    switch(priority) {
+        case 'high': return 'priority-high';
+        case 'medium': return 'priority-medium';
+        default: return '';
+    }
+}
+
+// Load information when page loads
+document.addEventListener('DOMContentLoaded', loadSchoolInformation);
+    </script>
+</body>
+</html>

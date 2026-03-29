@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Content - New Glory Model College Portal</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --success-color: #D4AF37; /* Darker Gold */
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --light-bg: #1a1a1a; /* Dark gray background */
+    --dark-text: #ffffff; /* White text for dark background */
+    --border-color: #333333; /* Dark borders */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000000; /* Black background */
+    color: var(--dark-text);
+}
+
+.page-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 20px;
+}
+
+.page-header {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.page-title h1 {
+    color: var(--secondary-color);
+    margin-bottom: 5px;
+}
+
+.page-title p {
+    color: #cccccc;
+}
+
+.back-btn {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.back-btn:hover {
+    background: #ffed4e;
+}
+
+.content-container {
+    display: grid;
+    gap: 20px;
+}
+
+.content-card {
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+}
+
+.content-card h2 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.post-item {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.post-title {
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.post-date {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.post-content {
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.attachment-link {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.attachment-link:hover {
+    text-decoration: underline;
+}
+
+.no-content {
+    text-align: center;
+    color: #cccccc;
+    font-style: italic;
+    padding: 40px;
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .post-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="page-header">
+            <div class="page-title">
+                <h1 id="subjectTitle">Subject Content</h1>
+                <p id="subjectDescription">View materials posted by your teacher</p>
+            </div>
+            <a href="student-dashboard.html" class="back-btn">← Back to Dashboard</a>
+        </div>
+
+        <div class="content-container">
+            <div class="content-card">
+                <h2>📚 Course Materials</h2>
+                <div id="materialsContent">
+                    <!-- Materials will be loaded here -->
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>📋 Assignments</h2>
+                <div id="assignmentsContent">
+                    <!-- Assignments will be loaded here -->
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>📝 Notes & Announcements</h2>
+                <div id="notesContent">
+                    <!-- Notes will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+function loadSubjectContent() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return;
+    }
+
+    const user = JSON.parse(loggedInUser);
+    const urlParams = new URLSearchParams(window.location.search);
+    const subject = urlParams.get('subject') || 'Mathematics';
+
+    // Update page title
+    document.getElementById('subjectTitle').textContent = `${subject} - Course Content`;
+    document.getElementById('subjectDescription').textContent = `Materials posted by your ${subject} teacher`;
+
+    // Load content from localStorage (simulated teacher posts)
+    loadMaterials(subject);
+    loadAssignments(subject);
+    loadNotes(subject);
+}
+
+function loadMaterials(subject) {
+    const materials = JSON.parse(localStorage.getItem(`materials_${subject}`) || '[]');
+    const container = document.getElementById('materialsContent');
+
+    if (materials.length === 0) {
+        container.innerHTML = '<div class="no-content">No course materials posted yet.</div>';
+        return;
+    }
+
+    container.innerHTML = materials.map(material => `
+        <div class="post-item">
+            <div class="post-header">
+                <div class="post-title">${material.title}</div>
+                <div class="post-date">Posted: ${material.date}</div>
+            </div>
+            <div class="post-content">${material.description}</div>
+            ${material.attachment ? `<br><a href="${material.attachment}" class="attachment-link" target="_blank">📎 Download Attachment</a>` : ''}
+        </div>
+    `).join('');
+}
+
+function loadAssignments(subject) {
+    const assignments = JSON.parse(localStorage.getItem(`assignments_${subject}`) || '[]');
+    const container = document.getElementById('assignmentsContent');
+
+    if (assignments.length === 0) {
+        container.innerHTML = '<div class="no-content">No assignments posted yet.</div>';
+        return;
+    }
+
+    container.innerHTML = assignments.map(assignment => `
+        <div class="post-item">
+            <div class="post-header">
+                <div class="post-title">${assignment.title}</div>
+                <div class="post-date">Due: ${assignment.dueDate}</div>
+            </div>
+            <div class="post-content">${assignment.description}</div>
+            ${assignment.attachment ? `<br><a href="${assignment.attachment}" class="attachment-link" target="_blank">📎 Download Assignment</a>` : ''}
+        </div>
+    `).join('');
+}
+
+function loadNotes(subject) {
+    const notes = JSON.parse(localStorage.getItem(`notes_${subject}`) || '[]');
+    const container = document.getElementById('notesContent');
+
+    if (notes.length === 0) {
+        container.innerHTML = '<div class="no-content">No notes or announcements posted yet.</div>';
+        return;
+    }
+
+    container.innerHTML = notes.map(note => `
+        <div class="post-item">
+            <div class="post-header">
+                <div class="post-title">${note.title}</div>
+                <div class="post-date">Posted: ${note.date}</div>
+            </div>
+            <div class="post-content">${note.content}</div>
+        </div>
+    `).join('');
+}
+
+// Load content when page loads
+document.addEventListener('DOMContentLoaded', loadSubjectContent);
+    </script>
+</body>
+</html>
